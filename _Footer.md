@@ -1,1 +1,1 @@
-Copyright 2024 Angelo Feraudo
+© 2024 Copyright: Angelo Feraudo
