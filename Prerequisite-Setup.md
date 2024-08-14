@@ -4,7 +4,7 @@ Ubuntu 22.04, 4 CPUs and 32GB of RAM
 Linux oraninabox 6.8.0-40-generic #40~22.04.3-Ubuntu
 ```
 
-> :heavy_exclamation_mark: Note: These hardware requirements rely on the [oai core](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed/-/blob/master/docs/DEPLOY_SA5G_HC.md) and ran requirements. You can also create a VM with less RAM (16GB) 
+> :heavy_exclamation_mark: Note: These hardware requirements rely on the [oai core](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed/-/blob/master/docs/DEPLOY_SA5G_HC.md) and ran requirements. You can also create a VM with less RAM (16GB) or deploy this on two vms using [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
 
 # Installing docker
