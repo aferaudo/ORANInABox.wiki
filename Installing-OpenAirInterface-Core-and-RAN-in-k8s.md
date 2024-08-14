@@ -30,4 +30,4 @@ Install charts
 ```bash
 helm install basic oai-5g-basic/ -n oai-core
 ```
-
+Check the logs `smf` and `upf` to see that the PFCP session is properly configured,
