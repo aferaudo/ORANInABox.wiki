@@ -1,3 +1,9 @@
+# VM Setup
+Ubuntu 22.04, 4 CPUs and 32GB of RAM
+```bash
+Linux oraninabox 6.8.0-40-generic #40~22.04.3-Ubuntu
+```
+
 # Installing kubectl and minikube
 
 Create a directory:
