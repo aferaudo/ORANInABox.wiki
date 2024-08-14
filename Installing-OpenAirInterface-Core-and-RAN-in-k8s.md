@@ -7,5 +7,18 @@ git clone https://gitlab.eurecom.fr/oai/openairinterface5g.git
 
 Change branch
 ```bash
-# TODO - which version are we using?
+# This is useful for chart versioning
+git checkout tags/2024.w31 
 ```
+> :heavy_exclamation_mark: Note: Core side the version used of each nfv is v2.0.1. However, this is useful for RAN side pods (UEs and gNB)
+
+It will be good to configure an image pull secret to pull images from docker-hub because of the anonymous pull limit of 100 in docker-hub. This may cause that some pods remain in ```NOT READY``` state.
+
+![Screenshot 2024-08-14 153243](https://github.com/user-attachments/assets/59b593e8-3c04-4984-b316-8986ad8b45d9)
+
+To configure docker-hub image pull secret:
+```bash
+kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=<your-name> --docker-password=<your-pword> --docker-email=<your-email>`
+```
+
+
