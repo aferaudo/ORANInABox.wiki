@@ -84,4 +84,24 @@ minikube start --memory 16384 --cpus 4  --driver docker --cni calico
 Ouput:
 ![image](https://github.com/user-attachments/assets/c8c520d4-5a2d-482b-8c43-75b52baf1965)
 
+# Installing helm
+
+Download helm binary
+
+```bash
+# The version we download is the one indicated by ORAN SC in their RIC installation guides
+wget https://get.helm.sh/helm-v3.11.2-linux-amd64.tar.gz 
+tar xvzpf helm-v3.11.2-linux-amd64.tar.gz
+```
+
+Install helm
+```bash
+sudo cp linux-amd64/helm /usr/local/bin/
+```
+
+Try that it works fine
+```bash
+helm version
+```
+
 
