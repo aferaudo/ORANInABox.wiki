@@ -21,8 +21,13 @@ To configure docker-hub image pull secret:
 kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=<your-name> --docker-password=<your-pword> --docker-email=<your-email>`
 ```
 
-```shell
+Fetch missing dependencies
+```bash
 cd oai-cn5g-fed/charts/oai-5g-core/oai-5g-basic/
 helm dependency update
+```
+Install charts
+```bash
+helm install basic oai-5g-basic/ -n oai-core
 ```
 
