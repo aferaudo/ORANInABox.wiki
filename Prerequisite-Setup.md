@@ -81,5 +81,7 @@ Start minikube:
 minikube start --memory 16384 --cpus 4  --driver docker --cni calico
 ```
 
+Ouput:
+![image](https://github.com/user-attachments/assets/c8c520d4-5a2d-482b-8c43-75b52baf1965)
 
 
