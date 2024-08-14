@@ -4,6 +4,9 @@ Ubuntu 22.04, 4 CPUs and 32GB of RAM
 Linux oraninabox 6.8.0-40-generic #40~22.04.3-Ubuntu
 ```
 
+> :heavy_exclamation_mark: Note: These hardware requirements rely on the [oai core](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed/-/blob/master/docs/DEPLOY_SA5G_HC.md) and ran requirements. You can also create a VM with less RAM (16GB) 
+
+
 # Installing docker
 ```bash
 sudo apt update
@@ -28,7 +31,7 @@ Install docker:
 ```bash
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
-Add your user to the ```docker`` group: 
+Add your user to the ```docker``` group: 
 ```bash
 sudo usermod -aG docker $USER && newgrp docker
 ```
@@ -41,6 +44,7 @@ mkdir installers
 cd installers
 ```
 
+### Install kubectl
 Download the latest release of kubectl:
 
 ```bash
@@ -65,4 +69,17 @@ echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
 sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 
 ```
+
+### Install and start minikube
+```bash
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+```
+
+Start minikube:
+```bash
+minikube start --memory 16384 --cpus 4  --driver docker --cni calico
+```
+
+
 
