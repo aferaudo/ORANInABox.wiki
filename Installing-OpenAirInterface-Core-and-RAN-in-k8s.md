@@ -1,9 +1,12 @@
-# Installing Core
+# Creating k8s namespaces
 
 Create core namespace
 ```bash
 kubectl create ns oai-core
+
+kubectl create ns oai-ran
 ```
+# Deploying Core
 
 Clone repository with helm charts:
 ```bash
@@ -13,12 +16,14 @@ git clone https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed
 
 Change branch
 ```bash
+cd oai-cn5g-fed 
+
 # This is useful for chart versioning
 git checkout tags/2024.w31 
 ```
 > :heavy_exclamation_mark: Note: Core side the version used of each nfv is v2.0.1. However, this is useful for RAN side pods (UEs and gNB)
 
-It will be good to configure an image pull secret to pull images from docker-hub because of the anonymous pull limit of 100 in docker-hub. This may cause that some pods remain in ```NOT READY``` state.
+It will be good to configure an image pull secret to pull images from docker-hub because of the anonymous pull limit of 100 in docker-hub. This may cause some pods to remain in `NOT READY` state.
 
 ![Screenshot 2024-08-14 153243](https://github.com/user-attachments/assets/59b593e8-3c04-4984-b316-8986ad8b45d9)
 
@@ -46,11 +51,27 @@ If the value is more than 1 for both then it will verify that `smf` and `upf` ha
 > :heavy_exclamation_mark: Note: This tutorial is extracted from [this](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed/-/blob/2024.w31/docs/DEPLOY_SA5G_HC.md?ref_type=tags) oai tutorial.
 
 
-# Installing RAN
+# Deploying RAN
 
-Create core namespace
-```bash
-kubectl create ns oai-ran
-```
+## Using a pre-built Image
 
 We will use the charts provided by the previous repo, but we need to make some changes.
+
+```bash
+cd oai-cn5g-fed/charts/oai-5g-ran
+nano oai-gnb/values.yaml
+```
+```yaml
+nfimage:   # image name either locally present or in a public/private repository
+  # repository: docker.io/oaisoftwarealliance/oai-gnb
+  # version: 2023.w49 # image tag or develop
+  repository: angeloferaudo/oai-gnb-sim
+  version: latest
+  pullPolicy: IfNotPresent
+#...
+
+config:
+  amfhost: "oai-amf.oai-core"
+  #...
+```
+You can find the values.yaml file with the needed changes here.
