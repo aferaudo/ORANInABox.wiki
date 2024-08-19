@@ -7,8 +7,8 @@ kubectl create ns oai-core
 
 Clone repository with helm charts:
 ```bash
-# This repo contains charts for both Core and RAN
-git clone https://gitlab.eurecom.fr/oai/openairinterface5g.git 
+# Chart definitions (k8s deployments)
+git clone https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed 
 ```
 
 Change branch
@@ -45,3 +45,12 @@ kubectl logs -l app.kubernetes.io/name=oai-upf -n oai-core | grep 'handle_receiv
 If the value is more than 1 for both then it will verify that `smf` and `upf` have successfully registered to `nrf` and there is a PFCP session.
 > :heavy_exclamation_mark: Note: This tutorial is extracted from [this](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed/-/blob/2024.w31/docs/DEPLOY_SA5G_HC.md?ref_type=tags) oai tutorial.
 
+
+# Installing RAN
+
+Create core namespace
+```bash
+kubectl create ns oai-ran
+```
+
+We will use the charts provided by the previous repo, but we need to make some changes.
