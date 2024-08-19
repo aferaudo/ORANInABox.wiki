@@ -75,3 +75,16 @@ config:
   #...
 ```
 You can find the values.yaml file with the needed changes here.
+
+Now, we can deploy the gnb in minikube using helm
+```bash
+helm install gnb oai-gnb --namespace oai-ran
+```
+To test that the gnb is correctly connected to the `amf` run the following command
+```bash
+kubectl logs --namespace oai-core $(kubectl get pods --namespace oai-core | grep oai-amf| awk '{print $1}') | grep 'Connected'
+```
+You should have an output like the following
+```bash
+[2024-08-19 13:55:42.274] [amf_app] [info] |      1      |    Connected     |        0xe000        |       oai-gnb-rfsim           |               001, 01              |
+```
