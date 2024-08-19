@@ -14,7 +14,7 @@ sudo apt update
 Setup Docker's ```apt``` repository:
 ```bash
 sudo apt-get update
-sudo apt-get install ca-certificates curl
+sudo apt-get install ca-certificates curl 
 sudo install -m 0755 -d /etc/apt/keyrings
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 sudo chmod a+r /etc/apt/keyrings/docker.asc
@@ -102,6 +102,12 @@ sudo cp linux-amd64/helm /usr/local/bin/
 Try that it works fine
 ```bash
 helm version
+```
+
+# Other tools needed
+```bash
+sudo apt update
+sudo apt install tmux
 ```
 
 
