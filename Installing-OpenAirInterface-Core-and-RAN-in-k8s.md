@@ -53,7 +53,7 @@ If the value is more than 1 for both then it will verify that `smf` and `upf` ha
 
 # Deploying RAN
 
-## Using a pre-built Image
+## Deploying gNB Using a pre-built Image
 
 We will use the charts provided by the previous repo, but we need to make some changes.
 
@@ -76,11 +76,11 @@ config:
 ```
 You can find the values.yaml file with the needed changes here.
 
-Now, we can deploy the gnb in minikube using helm
+Now, we can deploy the gNB in minikube using helm
 ```bash
 helm install gnb oai-gnb --namespace oai-ran
 ```
-To test that the gnb is correctly connected to the `amf` run the following command
+To test that the gNB is correctly connected to the `amf` run the following command
 ```bash
 kubectl logs --namespace oai-core $(kubectl get pods --namespace oai-core | grep oai-amf| awk '{print $1}') | grep 'Connected'
 ```
@@ -88,3 +88,6 @@ You should have an output like the following
 ```bash
 [2024-08-19 13:55:42.274] [amf_app] [info] |      1      |    Connected     |        0xe000        |       oai-gnb-rfsim           |               001, 01              |
 ```
+### Deploying gNB using a custom image
+
+### Deploying UE
