@@ -30,8 +30,4 @@ pip install .
 
 > :warning: WARNING: if you get this error: ```bash error: invalid command 'bdist_wheel'``` just run ```pip install wheel``
 
-To check that dms_cli works, run
-```bash
-dms_cli
-```
-> :heavy_exclamation_mark: Note: Be sure to use the virtual environment `.venv` just created (`. .venv/bin/activate`)
+> :heavy_exclamation_mark: Note: Be sure to use the virtual environment `.venv` just created (`. .venv/bin/activate`) to call the `dms_cli` command
