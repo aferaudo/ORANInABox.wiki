@@ -45,10 +45,37 @@ wget https://github.com/aferaudo/ORANInABox/blob/main/xApp/kpm-xapp-0.1.0.tgz
 ```
 
 ## Deploy the xapp with dms_cli
-> :warning: WARNING: This is not shown during the tutorial! You can use it to build your custom xApp
+> :warning: WARNING: This won't be shown during the tutorial! You can use it to build your custom xApp
+### Onboarding
+To begin, ensure you have an instance of `ChartMuseum` running. You can do this either locally or through a Docker container.
 
+You can run it by using a docker container
+```bash
+docker run --rm -u 0 -it -d -p 8090:8080 \
+  -e DEBUG=1 -e STORAGE=local -e STORAGE_LOCAL_ROOTDIR=/charts \
+  -v $(pwd)/charts:/charts chartmuseum/chartmuseum:latest
 
+export CHART_REPO_URL=http://0.0.0.0:8090
+```
 
+Once ChartMuseum is running, you can onboard the xApp
+```bash
+dms_cli onboard \
+  --config-file-path <your_custom_xapp>/config/config.json \
+  --shcema_file_path xapps-repo/src/ric-app-kpimon-go/deploy/schema.json
+```
+### Downloading the Helm Chart Package
+To download the Helm chart for your xApp, use:
+```bash
+dms_cli download_helm_chart <your_xapp_name> <version>
+```
+
+### Deploy your xApp using helm
+> :heavy_exclamation_mark: Note: You can also do this using `dms_cli install`. Please refer to [this tutorial](https://lf-o-ran-sc.atlassian.net/wiki/download/attachments/14123019/command_list.txt?version=1&modificationDate=1719164970168&cacheVersion=1&api=v2).
+
+```bash
+helm install <your_xapp_name> <your_xapp_name>-<version>.tgz -n ricxapp
+```
 
 ## Deploy the xapp (no dms_cli)
 ```bash
