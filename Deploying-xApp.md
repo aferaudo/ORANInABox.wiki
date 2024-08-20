@@ -44,6 +44,18 @@ cd ric-plt-appmgr/xapp_orchestrater/dev/xapp_onboarder
 wget https://github.com/aferaudo/ORANInABox/blob/main/xApp/kpm-xapp-0.1.0.tgz
 ```
 
+Deploying the xApp using helm
+```bash
+helm install kpm-xapp kpm-xapp-0.1.0.tgz -n ricxapp
+```
+
+This xApp does not start automatically, so to start it we need to go inside the pod and run the `kpm_xapp.py ` script
+
+```bash
+kubectl exec -it -n ricxapp $(kubectl get pods -n ricxapp | grep ricxapp-kpm-xapp | awk '{print $1}') -- bash
+python3 kpm_xapp.py
+```
+
 ## Deploy the xapp with dms_cli
 > :warning: WARNING: This won't be shown during the tutorial! You can use it to build your custom xApp
 ### Onboarding
@@ -75,16 +87,4 @@ dms_cli download_helm_chart <your_xapp_name> <version>
 
 ```bash
 helm install <your_xapp_name> <your_xapp_name>-<version>.tgz -n ricxapp
-```
-
-## Deploy the xapp (no dms_cli)
-```bash
-helm install kpm-xapp kpm-xapp-0.1.0.tgz -n ricxapp
-```
-
-The xApp does not start automatically, so to start it we need to go inside the pod and run the `kpm_xapp.py ` script
-
-```bash
-kubectl exec -it -n ricxapp $(kubectl get pods -n ricxapp | grep ricxapp-kpm-xapp | awk '{print $1}') -- bash
-python3 kpm_xapp.py
 ```
