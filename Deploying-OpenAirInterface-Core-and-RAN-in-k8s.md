@@ -53,7 +53,7 @@ If the value is more than 1 for both then it will verify that `smf` and `upf` ha
 
 # Deploying RAN
 
-## Deploying gNB Using a pre-built Image
+### Deploying gNB Using a pre-built Image
 
 We will use the charts provided by the previous repo, but we need to make some changes.
 
@@ -74,7 +74,7 @@ config:
   amfhost: "oai-amf.oai-core"
   #...
 ```
-You can find the `values.yaml` file with the needed changes here.
+You can find the `values.yaml` file with the needed changes [here](https://github.com/aferaudo/ORANInABox/blob/main/charts/gnb/values.yaml).
 
 Now, we can deploy the gNB in minikube using helm
 ```bash
@@ -112,7 +112,7 @@ config:
 # ...
 ```
 
-The `values.yaml` file can be found here.
+The `values.yaml` file can be found [here](https://github.com/aferaudo/ORANInABox/blob/main/charts/nrue/values.yaml).
 
 Now, you can deploy the UE using helm
 ```bash
