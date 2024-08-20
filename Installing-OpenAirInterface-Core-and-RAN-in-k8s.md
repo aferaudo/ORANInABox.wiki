@@ -74,7 +74,7 @@ config:
   amfhost: "oai-amf.oai-core"
   #...
 ```
-You can find the values.yaml file with the needed changes here.
+You can find the `values.yaml` file with the needed changes here.
 
 Now, we can deploy the gNB in minikube using helm
 ```bash
@@ -91,3 +91,37 @@ You should have an output like the following
 ### Deploying gNB using a custom image
 
 ### Deploying UE
+
+Go to the directory containing the charts for RAN deployments
+```bash
+cd oai-cn5g-fed/charts/oai-5g-ran
+```
+
+Change the charts to use the develop version of the nrue image
+```yaml
+nfimage:
+  repository: docker.io/oaisoftwarealliance/oai-nr-ue           # dockehub oaisoftwarealliance/oai-nr-ue
+  version: develop # image tag or develop
+  # pullPolicy: IfNotPresent or Never or Always
+  pullPolicy: IfNotPresent
+
+#...
+# Comment also the following line
+config:
+#  sd: "16777215"
+# ...
+```
+
+The `values.yaml` file can be found here.
+
+Now, you can deploy the UE using helm
+```bash
+helm install nrue oai-nr-ue/ -n oai-ran
+```
+
+To verify that the UE received an IP address run
+
+```bash
+`kubectl exec -it -n oai-ran -c nr-ue $(kubectl get pods -n oai-ran | grep oai-nr-ue | awk '{print $1}') -- ifconfig oaitun_ue1 |grep -E '(^|\s)inet($|\s)' | awk {'print $2'}`
+```
+
