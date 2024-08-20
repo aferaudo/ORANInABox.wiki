@@ -18,8 +18,8 @@ Change branch
 ```bash
 cd oai-cn5g-fed 
 
-# This is useful for chart versioning
-git checkout tags/2024.w31 
+# Be sure to be in the master branch
+git status
 ```
 > :heavy_exclamation_mark: Note: Core side the version used of each nfv is v2.0.1. However, this is useful for RAN side pods (UEs and gNB)
 
