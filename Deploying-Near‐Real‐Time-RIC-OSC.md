@@ -15,7 +15,7 @@ Install chartmuseum and common charts
 # be sure to be in the bin folder
 cd bin
 # this script will create a docker container running chartmuseum and will create a repo with common charts used to build the ric
-./install_common_templates_to_helm.sh 
+sudo ./install_common_templates_to_helm.sh 
 ```
 
 Create a file called versions.txt containing nearRT RIC images 
