@@ -1,5 +1,5 @@
 # VM Setup
-Ubuntu 22.04, 4 CPUs (type `host`) and 32GB of RAM
+Ubuntu 22.04, 4 CPUs (type `host`) and >= 16GB of RAM
 ```bash
 Linux oraninabox 6.8.0-40-generic #40~22.04.3-Ubuntu
 ```
