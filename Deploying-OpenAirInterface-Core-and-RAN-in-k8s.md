@@ -52,7 +52,8 @@ If the value is more than 1 for both then it will verify that `smf` and `upf` ha
 
 
 # Deploying RAN
-
+> :heavy_exclamation_mark: Note: We worked with this commit `f1c08ed2` for the E2Agent
+ 
 ### Deploying gNB Using a pre-built Image
 
 We will use the charts provided by the previous repo, but we need to make some changes.
