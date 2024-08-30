@@ -52,9 +52,6 @@ If the value is more than 1 for both then it will verify that `smf` and `upf` ha
 
 
 # Deploying RAN
-> :heavy_exclamation_mark: Note: We worked with this commit of the FlexRIC `f1c08ed2` for the E2Agent - other versions have not been tested yet, so they may generate issues: E2 disconnection, xApp subscription failures etc.
-
-
  
 ### Deploying gNB Using a pre-built Image
 
@@ -92,7 +89,9 @@ You should have an output like the following
 [2024-08-19 13:55:42.274] [amf_app] [info] |      1      |    Connected     |        0xe000        |       oai-gnb-rfsim           |               001, 01              |
 ```
 ### Deploying gNB using a custom image
+> :heavy_exclamation_mark: Note: We worked with this commit of the FlexRIC `f1c08ed2` for the E2Agent - other versions have not been tested yet, so they may generate issues: E2 disconnection, xApp subscription failures etc.
 
+Steps TBD
 ### Deploying UE
 
 Go to the directory containing the charts for RAN deployments
