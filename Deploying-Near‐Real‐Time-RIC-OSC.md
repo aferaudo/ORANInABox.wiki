@@ -18,7 +18,13 @@ cd bin
 sudo ./install_common_templates_to_helm.sh 
 ```
 
-Create a file called versions.txt containing nearRT RIC images 
+Map available docker images with those used by minikube
+```bash
+eval $(minikube -p minikube docker-env)
+```
+> :heavy_exclamation_mark: Note: to revert this you can use: `eval $(minikube docker-env -u)`
+
+Create a file called versions.txt containing near-RT RIC images 
 ```bash
 # versions.txt file
 nexus3.o-ran-sc.org:10004/o-ran-sc/ric-plt-a1:3.2.2
@@ -43,11 +49,9 @@ Now, download all the images to speed up the process building (optional)
 for i in `cat versions.txt`; do echo $i; docker pull $i; done
 ```
 
-Interface docker images with those used by minikube
-```bash
-eval $(minikube -p minikube docker-env)
-```
-> :heavy_exclamation_mark: Note: to revert this you can use: `eval $(minikube docker-env -u)`
+> :heavy_exclamation_mark: If you pulled the images before running `eval $(minikube -p minikube docker-env)`, you must load each image into Minikube manually. To do this, use the following command for each image `minikube image load my-image:latest`
+
+
 
 Deploy the near-RT RIC using the `install` script
 ```bash
