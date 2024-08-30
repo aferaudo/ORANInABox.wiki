@@ -107,7 +107,7 @@ helm version
 # Other tools needed
 ```bash
 sudo apt update
-sudo apt install tmux jq -y
+sudo apt install tmux gcc-12 build-essential jq -y
 ```
 
 
