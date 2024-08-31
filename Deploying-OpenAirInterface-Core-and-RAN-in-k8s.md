@@ -64,7 +64,7 @@ git clone https://gitlab.eurecom.fr/oai/openairinterface5g.git
 cd openairinterface5g 
 ```
 
-Now, we build the gNB image using 3 custom Docker files that you can find in this folder
+Now, we build the gNB image using 3 custom Docker files that you can find in [this folder](https://github.com/aferaudo/ORANInABox/tree/main/docker)
 ```bash
 # Copy the docker files provided in this repository in the docker directory
 # Supposing that docker files are in a path like ORANInABox/docker and you are in the openairinterface5g directory
@@ -90,10 +90,15 @@ docker build --target ran-build-sim --tag ran-build-sim:latest --file docker/Doc
 Finally, we build the gNB image
 ```bash
 docker build --target oai-gnb-sim --tag oai-gnb-sim:latest --file docker/Dockerfile.gNB.ubuntu22.custom .
+# Give it a tag
+docker tag oai-gnb-sim local/oai-gnb
 ```
 
 
-
+Once you have built the image, you can load it in minikube
+```bash
+minikube image load local/oai-gnb
+```
 
 Steps TBD
 ### Deploying gNB Using a pre-built Image
@@ -108,7 +113,8 @@ nano oai-gnb/values.yaml
 nfimage:   # image name either locally present or in a public/private repository
   # repository: docker.io/oaisoftwarealliance/oai-gnb
   # version: 2023.w49 # image tag or develop
-  repository: angeloferaudo/oai-gnb-sim
+  repository: angeloferaudo/oai-gnb-sim # comment this if you want to use a custom image
+  # repository: local/oai-gnb # uncomment this if you want to use a custom image (to build it look at the previous step)
   version: latest
   pullPolicy: IfNotPresent
 #...
