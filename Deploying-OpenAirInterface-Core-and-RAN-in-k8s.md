@@ -71,7 +71,7 @@ Now, we build the gNB image using 3 custom Docker files that you can find in thi
 cp ORANInABox/docker/* docker
 
 # Build ran-base image
-docker build --target ran-base --tag ran-base:latest --file docker/Dockerfile.base.ubuntu22 .
+docker build --target ran-base --tag ran-base:latest --file docker/Dockerfile.base.ubuntu22.custom .
 ```
 
 Create `ran-build-sim` image. This is a custom version that builds also the service models provided in the flexric project. Be sure that the `openair2/E2AP/flexric` is not empty. If it's empty run the following commands
@@ -89,7 +89,7 @@ docker build --target ran-build-sim --tag ran-build-sim:latest --file docker/Doc
 
 Finally, we build the gNB image
 ```bash
-docker build --target oai-gnb-sim --tag oai-gnb-sim:latest --file docker/Dockerfile.gNB.ubuntu22.sim .
+docker build --target oai-gnb-sim --tag oai-gnb-sim:latest --file docker/Dockerfile.gNB.ubuntu22.custom .
 ```
 
 
