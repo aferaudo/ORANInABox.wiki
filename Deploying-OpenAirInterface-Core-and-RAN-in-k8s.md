@@ -52,7 +52,50 @@ If the value is more than 1 for both then it will verify that `smf` and `upf` ha
 
 
 # Deploying RAN
- 
+
+### Create your custom image for the gNB (optional -- skip this step if you're following the tutorial)
+> :heavy_exclamation_mark: Note: Our xApp has been tested with the FlexRIC E2Agent at commit f1c08ed2. Other versions have not yet been validated, so using them may result in potential issues such as E2 disconnections, xApp subscription failures, and other unexpected behavior.
+
+> :warning: Warning: This procedure may require more than 30 minutes! 
+
+First, we need to clone the github repository
+```bash
+git clone https://gitlab.eurecom.fr/oai/openairinterface5g.git
+cd openairinterface5g 
+```
+
+Now, we build the gNB image using 3 custom Docker files that you can find in this folder
+```bash
+# Copy the docker files provided in this repository in the docker directory
+# Supposing that docker files are in a path like ORANInABox/docker and you are in the openairinterface5g directory
+cp ORANInABox/docker/* docker
+
+# Build ran-base image
+docker build --target ran-base --tag ran-base:latest --file docker/Dockerfile.base.ubuntu22 .
+```
+
+Create `ran-build-sim` image. This is a custom version that builds also the service models provided in the flexric project. Be sure that the `openair2/E2AP/flexric` is not empty. If it's empty run the following commands
+```bash
+# You should use a specific branch of the E2Agent
+git submodule init
+git submodule update
+```
+
+Now, we can build the image
+```bash
+# Build the image
+docker build --target ran-build-sim --tag ran-build-sim:latest --file docker/Dockerfile.build.ubuntu22.sim .
+```
+
+Finally, we build the gNB image
+```bash
+docker build --target oai-gnb-sim --tag oai-gnb-sim:latest --file docker/Dockerfile.gNB.ubuntu22.sim .
+```
+
+
+
+
+Steps TBD
 ### Deploying gNB Using a pre-built Image
 
 We will use the charts provided by the previous repo, but we need to make some changes.
@@ -88,41 +131,7 @@ You should have an output like the following
 ```bash
 [2024-08-19 13:55:42.274] [amf_app] [info] |      1      |    Connected     |        0xe000        |       oai-gnb-rfsim           |               001, 01              |
 ```
-### Deploying gNB using a custom image
-> :heavy_exclamation_mark: Note: Our xApp has been tested with the FlexRIC E2Agent at commit f1c08ed2. Other versions have not yet been validated, so using them may result in potential issues such as E2 disconnections, xApp subscription failures, and other unexpected behavior.
 
-> :warning: Warning: This procedure may require more than 30 minutes! 
-
-First, we need to clone the github repository
-```bash
-git clone https://gitlab.eurecom.fr/oai/openairinterface5g.git
-cd openairinterface5g 
-```
-
-Now, we build the gNB image using 3 custom Docker files that you can find in this folder
-```bash
-# Copy the docker files provided in this repository in the docker directory
-# Supposing that docker files are in a path like ORANInABox/docker and you are in the openairinterface5g directory
-cp ORANInABox/docker/* docker
-
-# Build ran-base image
-docker build --target ran-base --tag ran-base:latest --file docker/Dockerfile.base.ubuntu22 .
-```
-
-Create `ran-build-sim` image. This is a custom version that builds also the service models provided in the flexric project. Be sure that the `openair2/E2AP/flexric` is not empty. If it's empty run the following commands
-```bash
-# You should use a specific branch of the E2Agent
-git submodule init
-git submodule update
-
-# Build the image
-docker build --target ran-build-sim --tag ran-build-sim:latest --file docker/Dockerfile.build.ubuntu22.sim .
-```
-
-
-
-
-Steps TBD
 ### Deploying UE
 
 Go to the directory containing the charts for RAN deployments
