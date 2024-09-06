@@ -11,7 +11,7 @@ kubectl create ns oai-ran
 Clone repository with helm charts:
 ```bash
 # Chart definitions (k8s deployments)
-git clone https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed 
+git clone https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed.git
 ```
 
 Change branch
