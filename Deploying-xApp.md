@@ -74,7 +74,7 @@ Once ChartMuseum is running, you can onboard the xApp
 ```bash
 dms_cli onboard \
   --config-file-path <your_custom_xapp>/config/config.json \
-  --shcema_file_path xapps-repo/src/ric-app-kpimon-go/deploy/schema.json
+  --shcema_file_path  <your_custom_xapp>/config/schema.json
 ```
 ### Downloading the Helm Chart Package
 To download the Helm chart for your xApp, use:
