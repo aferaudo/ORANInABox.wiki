@@ -100,7 +100,6 @@ Once you have built the image, you can load it in minikube
 minikube image load local/oai-gnb
 ```
 
-Steps TBD
 ### Deploying gNB Using a pre-built Image
 
 We will use the charts provided by the previous repo, but we need to make some changes.
