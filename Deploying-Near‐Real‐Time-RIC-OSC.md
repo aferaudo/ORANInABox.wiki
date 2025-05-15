@@ -62,6 +62,14 @@ By running `kubectl get pods -n ricplt` you should have the following output
 ![image](https://github.com/user-attachments/assets/77944bf4-86c0-4124-98a1-ce26d6110c6b)
 
 
+# Removing nearRT RIC from deployment
+```bash
+cd bin
+./uninstall
+```
+
+
+
 
 
 
