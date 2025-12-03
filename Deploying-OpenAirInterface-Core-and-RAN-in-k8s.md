@@ -1,6 +1,6 @@
 # Creating k8s namespaces
 
-Create core namespace
+Create core and ran namespace
 ```bash
 kubectl create ns oai-core
 
