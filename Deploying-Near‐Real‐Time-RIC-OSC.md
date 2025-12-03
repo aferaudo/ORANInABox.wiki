@@ -4,6 +4,7 @@ Be sure to follow the guide provided [here](https://github.com/aferaudo/ORANInAB
 
 # Deploying nearRT RIC OSC release J in minikube
 > Note: This guide is valid for any k8s deployment
+
 Clone the repository
 ```bash
 https://github.com/o-ran-sc/ric-plt-ric-dep.git
