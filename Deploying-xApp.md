@@ -39,7 +39,7 @@ For this tutorial, we are going to use a kpm xApp that uses the Python xApp fram
 > :heavy_exclamation_mark: Note: This xApp is part of a broader, more complex project, so its structure may seem complex. Please focus on the core functionality rather than the code organization.
 
 Instead of using `dms_cli` we download directly the `.tgz` file from this repository
-> Warning: the version of the xApp included in this tutorial is too old!! Please refer to the [xDevSM xApp repository](https://github.com/wineslab/xDevSM-xapps-examples/tree/dev)
+> :warning: Warning: the version of the xApp included in this tutorial is too old!! Please refer to the [xDevSM xApp repository](https://github.com/wineslab/xDevSM-xapps-examples/tree/dev)
 ```bash
 cd ric-plt-appmgr/xapp_orchestrater/dev/xapp_onboarder
 wget https://github.com/aferaudo/ORANInABox/blob/main/xApp/kpm-xapp-0.1.0.tgz
