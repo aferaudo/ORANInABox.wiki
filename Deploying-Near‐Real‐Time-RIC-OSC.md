@@ -7,7 +7,7 @@ Be sure to follow the guide provided [here](https://github.com/aferaudo/ORANInAB
 
 Clone the repository
 ```bash
-https://github.com/o-ran-sc/ric-plt-ric-dep.git
+git clone https://github.com/o-ran-sc/ric-plt-ric-dep.git
 cd ric-plt-ric-dep
 git checkout j-release
 ```
