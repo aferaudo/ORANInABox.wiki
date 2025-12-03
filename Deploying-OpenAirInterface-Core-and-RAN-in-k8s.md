@@ -29,7 +29,7 @@ It will be good to configure an image pull secret to pull images from docker-hub
 
 Configure docker-hub image pull secret:
 ```bash
-kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=<your-name> --docker-password=<your-pword> --docker-email=<your-email>`
+kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=<your-name> --docker-password=<your-pword> --docker-email=<your-email>
 ```
 
 Fetch missing dependencies
