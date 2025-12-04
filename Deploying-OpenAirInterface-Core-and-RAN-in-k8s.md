@@ -39,6 +39,7 @@ helm dependency update
 ```
 Install charts
 ```bash
+cd ..
 helm install basic oai-5g-basic/ -n oai-core
 ```
 
