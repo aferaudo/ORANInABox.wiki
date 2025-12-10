@@ -31,6 +31,8 @@ pip install .
 
 > :warning: WARNING: if you get this error: ```bash error: invalid command 'bdist_wheel'``` just run ```pip install wheel```
 
+> ⚠️ WARNING: if you get an error with ```fire``` package just run ```pip install --upgrade pip setuptools wheel importlib_metadata```
+
 > :heavy_exclamation_mark: Note: Be sure to use the virtual environment `.venv` just created (`. .venv/bin/activate`) to call the `dms_cli` command
 
 ## Deploy a custom xApp
