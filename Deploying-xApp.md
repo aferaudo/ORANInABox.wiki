@@ -5,11 +5,13 @@ xApp onboarder provides a cli tool called dms_cli to facilitate xApp onboarding 
 ```bash
 git clone https://github.com/o-ran-sc/ric-plt-appmgr.git
 
+cd ric-plt-appmgr
+
 # Switch to the branch corresponding to the Near-RT RIC
 git checkout j-release
 
 # go inside xapp onboarder
-cd ric-plt-appmgr/xapp_orchestrater/dev/xapp_onboarder
+cd xapp_orchestrater/dev/xapp_onboarder
 
 # installing python 3.9 (needed for this repo)
 sudo add-apt-repository ppa:deadsnakes/ppa
