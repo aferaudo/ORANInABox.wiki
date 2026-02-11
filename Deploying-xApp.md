@@ -37,6 +37,8 @@ pip install .
 
 > :heavy_exclamation_mark: Note: Be sure to use the virtual environment `.venv` just created (`. .venv/bin/activate`) to call the `dms_cli` command
 
+> ⚠️ WARNING: if you get this error `ModuleNotFoundError: No module named 'pkg_resources'` run `pip install "setuptools<70"`
+
 ## Deploy a custom xApp
 For this tutorial, we are going to use a kpm xApp that uses the Python xApp framework provided by OSC.
 
