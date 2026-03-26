@@ -99,7 +99,7 @@ Install helm
 sudo cp linux-amd64/helm /usr/local/bin/
 ```
 
-Try if it works
+Try it
 ```bash
 helm version
 ```
